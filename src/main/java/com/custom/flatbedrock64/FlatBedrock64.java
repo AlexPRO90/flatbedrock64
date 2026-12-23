@@ -18,7 +18,7 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 @Mod(
     modid = "flatbedrock64",
     name = "Bober: Flat Bedrock Y-64",
-    version = "1.0.2",
+    version = "@VERSION@",
     dependencies = "after:*",
     acceptableRemoteVersions = "*"
 )
