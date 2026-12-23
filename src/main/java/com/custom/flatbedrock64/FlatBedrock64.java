@@ -15,7 +15,7 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
-@Mod(modid = "flatbedrock64", name = "Flat Bedrock Y-64", version = "1.0.0", acceptableRemoteVersions = "*")
+@Mod(modid = "flatbedrock64", name = "Flat Bedrock Y-64", version = "1.0.1", acceptableRemoteVersions = "*")
 public class FlatBedrock64 {
 
     @Mod.EventHandler
@@ -49,36 +49,37 @@ public class FlatBedrock64 {
                     for (int y = 1; y <= 4; y++) {
                         pos.setPos(worldX, y, worldZ);
                         if (chunk.getBlockState(pos).getBlock() == Blocks.BEDROCK) {
-                            world.setBlockState(pos, netherrack, 2);
+                            chunk.setBlockState(pos, netherrack);
                         }
                     }
                     for (int y = 122; y <= 126; y++) {
                         pos.setPos(worldX, y, worldZ);
                         if (chunk.getBlockState(pos).getBlock() == Blocks.BEDROCK) {
-                            world.setBlockState(pos, netherrack, 2);
+                            chunk.setBlockState(pos, netherrack);
                         }
                     }
                     pos.setPos(worldX, 0, worldZ);
                     if (chunk.getBlockState(pos).getBlock() != Blocks.BEDROCK) {
-                        world.setBlockState(pos, bedrock, 2);
+                        chunk.setBlockState(pos, bedrock);
                     }
                     pos.setPos(worldX, 127, worldZ);
                     if (chunk.getBlockState(pos).getBlock() != Blocks.BEDROCK) {
-                        world.setBlockState(pos, bedrock, 2);
+                        chunk.setBlockState(pos, bedrock);
                     }
                 } else {
                     for (int y = -63; y <= -59; y++) {
                         pos.setPos(worldX, y, worldZ);
                         if (chunk.getBlockState(pos).getBlock() == Blocks.BEDROCK) {
-                            world.setBlockState(pos, fillerOverworld, 2);
+                            chunk.setBlockState(pos, fillerOverworld);
                         }
                     }
                     pos.setPos(worldX, -64, worldZ);
                     if (chunk.getBlockState(pos).getBlock() != Blocks.BEDROCK) {
-                        world.setBlockState(pos, bedrock, 2);
+                        chunk.setBlockState(pos, bedrock);
                     }
                 }
             }
         }
+        chunk.markDirty();
     }
 }
