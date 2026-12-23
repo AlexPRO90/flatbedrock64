@@ -15,7 +15,13 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
-@Mod(modid = "flatbedrock64", name = "Flat Bedrock Y-64", version = "1.0.1", acceptableRemoteVersions = "*")
+@Mod(
+    modid = "flatbedrock64",
+    name = "Bober: Flat Bedrock Y-64",
+    version = "1.0.2",
+    dependencies = "after:*",
+    acceptableRemoteVersions = "*"
+)
 public class FlatBedrock64 {
 
     @Mod.EventHandler
