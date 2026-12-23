@@ -2,9 +2,10 @@ plugins {
     id 'net.minecraftforge.gradle' version '5.1.+'
 }
 
-version = '1.0.0'
+def buildNum = System.getenv('GITHUB_RUN_NUMBER') ?: '2'
+version = "1.0.${buildNum}"
 group = 'com.custom.flatbedrock64'
-archivesBaseName = 'flatbedrock64-1.12.2'
+archivesBaseName = 'bober-flatbedrock64-1.12.2'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(8)
 
